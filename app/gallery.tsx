@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Avatar from "boring-avatars";
 import {
   FaRegCircleXmark,
@@ -12,18 +12,45 @@ import {
 import Controls from "./controls";
 import Modal from "./modal";
 
-import { User } from "./types/user";
+import { User, SortField, SortDirection } from "./types/user";
 
 export type GalleryProps = {
   users: User[];
 };
 const Gallery = ({ users }: GalleryProps) => {
-  const [usersList, setUsersList] = useState(users);
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [sortField, setSortField] = useState<SortField>('name');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('ascending');
+
+  const sortedUsers = useMemo(() => {
+    const sorted = [...users].sort((a, b) => {
+      let aValue: string, bValue: string;
+
+      switch (sortField) {
+        case 'name':
+          aValue = a.name;
+          bValue = b.name;
+          break;
+        case 'company':
+          aValue = a.company.name;
+          bValue = b.company.name;
+          break;
+        case 'email':
+          aValue = a.email;
+          bValue = b.email;
+          break;
+      }
+
+      const comparison = aValue.localeCompare(bValue);
+      return sortDirection === 'ascending' ? comparison : -comparison;
+    });
+
+    return sorted;
+  }, [users, sortField, sortDirection]);
 
   const handleModalOpen = (id: number) => {
-    const user = usersList.find((item) => item.id === id) || null;
+    const user = sortedUsers.find((item) => item.id === id) || null;
 
     if (user) {
       setSelectedUser(user);
@@ -36,14 +63,27 @@ const Gallery = ({ users }: GalleryProps) => {
     setIsModalOpen(false);
   };
 
+  const handleSortFieldChange = (field: SortField) => {
+    setSortField(field);
+  };
+
+  const handleSortDirectionChange = (direction: SortDirection) => {
+    setSortDirection(direction);
+  };
+
   return (
     <div className="user-gallery">
       <div className="heading">
         <h1 className="title">Users</h1>
-        <Controls />
+        <Controls
+          sortField={sortField}
+          sortDirection={sortDirection}
+          onSortFieldChange={handleSortFieldChange}
+          onSortDirectionChange={handleSortDirectionChange}
+        />
       </div>
       <div className="items">
-        {usersList.map((user, index) => (
+        {sortedUsers.map((user, index) => (
           <div
             className="item user-card"
             key={index}
