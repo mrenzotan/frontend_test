@@ -3,9 +3,19 @@
   flex-flow: column nowrap;
   padding: 16px;
 
+  // Mobile: Reduced padding
+  @media screen and (max-width: 480px) {
+    padding: 12px;
+  }
+
   > .header {
     flex: 0 0 48px;
     display: flex;
+
+    // Mobile: Smaller header
+    @media screen and (max-width: 480px) {
+      flex: 0 0 40px;
+    }
   }
 
   > .header > .close {
