@@ -1,0 +1,85 @@
+.loading-state,
+.error-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  min-height: 300px;
+  
+  p {
+    font-size: 1.125rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+  
+  .error-message {
+    font-size: 0.875rem;
+    color: #999;
+    font-style: italic;
+  }
+  
+  button {
+    margin-top: 1rem;
+    padding: 0.625rem 1.25rem;
+    background: #0070f3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+    
+    &:hover {
+      background: #0051cc;
+    }
+    
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// Skeleton loader styles
+.skeleton {
+  pointer-events: none;
+  
+  .skeleton-avatar,
+  .skeleton-text {
+    background: linear-gradient(
+      90deg,
+      #f0f0f0 25%,
+      #e0e0e0 50%,
+      #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 4px;
+  }
+  
+  .skeleton-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+  }
+  
+  .skeleton-text {
+    height: 16px;
+    margin-bottom: 0.5rem;
+    
+    &.short {
+      width: 60%;
+    }
+  }
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

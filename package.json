@@ -2,6 +2,9 @@
   "name": "frontend_test",
   "version": "0.1.0",
   "private": true,
+  "resolutions": {
+    "@types/react": "18.2.45"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -23,6 +26,7 @@
     "react-dom": "18.2.0",
     "react-focus-lock": "^2.9.5",
     "react-icons": "^4.10.1",
+    "swr": "^2.3.8",
     "typescript": "5.1.6"
   },
   "devDependencies": {
