@@ -3,7 +3,6 @@ import { User } from '../types/user';
 // Define API endpoints
 export const API_ENDPOINTS = {
   users: process.env.NEXT_PUBLIC_USERS_API_URL || 'https://jsonplaceholder.typicode.com/users',
-  posts: process.env.NEXT_PUBLIC_POSTS_API_URL || 'https://jsonplaceholder.typicode.com/posts',
   randomUsers: process.env.NEXT_PUBLIC_RANDOM_USER_API_URL || 'https://randomuser.me/api/?results=10',
 };
 
