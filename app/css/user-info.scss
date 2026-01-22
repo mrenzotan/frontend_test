@@ -2,15 +2,46 @@
   > .avatar {
     display: flex;
     justify-content: center;
+
+    // Mobile: Reduce avatar size
+    @media screen and (max-width: 480px) {
+      svg {
+        width: 160px !important;
+        height: 160px !important;
+      }
+    }
+
+    // Tablet: Medium avatar size
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+      svg {
+        width: 200px !important;
+        height: 200px !important;
+      }
+    }
   }
 
   > .name {
     font-size: 27px;
     font-weight: 600;
+
+    // Mobile: Smaller heading
+    @media screen and (max-width: 480px) {
+      font-size: 20px;
+    }
   }
 
   > .field {
     display: flex;
+
+    // Mobile: Stack icon and text vertically
+    @media screen and (max-width: 480px) {
+      flex-direction: column;
+      align-items: flex-start;
+
+      > .icon {
+        margin-bottom: 4px;
+      }
+    }
   }
 
   > .field + .company {
@@ -44,5 +75,10 @@
 
   > .field > .icon + .value {
     margin-left: 8px;
+
+    // Mobile: Remove left margin when stacked
+    @media screen and (max-width: 480px) {
+      margin-left: 0;
+    }
   }
 }

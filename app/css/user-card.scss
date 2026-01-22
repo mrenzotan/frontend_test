@@ -16,10 +16,21 @@
     flex: 0 0 96px;
     display: flex;
     justify-content: center;
+
+    // Mobile: Smaller avatar
+    @media screen and (max-width: 480px) {
+      flex: 0 0 64px;
+    }
+
+    // Tablet: Medium avatar
+    @media screen and (min-width: 481px) and (max-width: 1024px) {
+      flex: 0 0 80px;
+    }
   }
 
   > .info {
-    flex: 2 0 66%;
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     justify-content: center;
     align-content: center;
@@ -28,14 +39,33 @@
 
   > .body + .info {
     margin-left: 16px;
+
+    // Mobile: Reduced margin
+    @media screen and (max-width: 480px) {
+      margin-left: 12px;
+    }
   }
 
   > .info > .name {
     font-size: 18px;
     font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    // Mobile & Tablet: Consistent text size
+    @media screen and (max-width: 1024px) {
+      font-size: 17px;
+    }
   }
 
   > .info > .company {
     color: #253858;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    // Mobile: Smaller company text
+    @media screen and (max-width: 480px) {
+      font-size: 14px;
+    }
   }
 }

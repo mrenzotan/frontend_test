@@ -7,6 +7,24 @@
   min-height: 100vh;
 }
 
+@media screen and (max-width: 480px) {
+  .main {
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .main {
+    padding: 3rem 1rem;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .main {
+    padding: 4rem 2rem;
+  }
+}
+
 .description {
   display: inherit;
   justify-content: inherit;

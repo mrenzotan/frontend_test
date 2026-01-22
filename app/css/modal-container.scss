@@ -14,31 +14,67 @@
     color: #172b4d;
     background: #fff;
     border-radius: 8px;
+
+    // Mobile: Full width with padding
+    @media screen and (max-width: 480px) {
+      width: 90% !important;
+      max-width: none !important;
+      margin: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    // Tablet: Ensure scrollability
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
   }
 
   &.-xs > .body {
     width: 30%;
     max-width: 360px;
+
+    // Tablet adjustment
+    @media screen and (min-width: 481px) and (max-width: 1024px) {
+      width: 50%;
+    }
   }
 
   &.-sm > .body {
     width: 40%;
     max-width: 480px;
+
+    @media screen and (min-width: 481px) and (max-width: 1024px) {
+      width: 60%;
+    }
   }
 
   &.-md > .body {
     width: 60%;
     max-width: 768px;
+
+    @media screen and (min-width: 481px) and (max-width: 1024px) {
+      width: 75%;
+    }
   }
 
   &.-lg > .body {
     width: 75%;
     max-width: 968px;
+
+    @media screen and (min-width: 481px) and (max-width: 1024px) {
+      width: 85%;
+    }
   }
 
   &.-xl > .body {
     width: 80%;
     max-width: 1120px;
+
+    @media screen and (min-width: 481px) and (max-width: 1024px) {
+      width: 90%;
+    }
   }
 
   > .background {
