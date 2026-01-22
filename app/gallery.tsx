@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import Image from "next/image";
+import useSWR, { mutate } from "swr";
 import Avatar from "boring-avatars";
 import {
   FaRegCircleXmark,
@@ -10,21 +12,42 @@ import {
 } from "react-icons/fa6";
 
 import Modal from "./modal";
-
 import { User } from "./types/user";
+import { RandomUserResponse } from "./types/random-user";
+import { API_ENDPOINTS, fetcher } from "./services/api";
+import UserSkeleton from "./components/UserSkeleton";
 
-export type GalleryProps = {
-  users: User[];
-};
-const Gallery = ({ users }: GalleryProps) => {
-  const [usersList, setUsersList] = useState(users);
+const Gallery = () => {
+  // Fetch users with SWR
+  const { data: users, error, isLoading } = useSWR<User[]>(
+    API_ENDPOINTS.users,
+    fetcher
+  );
+
+  // Fetch random user avatars
+  const { data: avatarData } = useSWR<RandomUserResponse>(
+    users ? API_ENDPOINTS.randomUsers : null,
+    fetcher
+  );
+
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleModalOpen = (id: number) => {
-    const user = usersList.find((item) => item.id === id) || null;
+  // Enrich users with avatar images
+  const enrichedUsers = useMemo(() => {
+    if (!users) return null;
+    return users.map((user, index) => ({
+      ...user,
+      avatar: avatarData?.results[index]?.picture.large,
+    }));
+  }, [users, avatarData]);
 
-    if(user) {
+  const handleModalOpen = (id: number) => {
+    if (!enrichedUsers) return;
+    
+    const user = enrichedUsers.find((item) => item.id === id) || null;
+
+    if (user) {
       setSelectedUser(user);
       setIsModalOpen(true);
     }
@@ -35,23 +58,78 @@ const Gallery = ({ users }: GalleryProps) => {
     setIsModalOpen(false);
   };
 
+  const handleRetry = () => {
+    mutate(API_ENDPOINTS.users);
+  };
+
+  // Loading state with skeleton
+  if (isLoading) {
+    return (
+      <div className="user-gallery">
+        <h1 className="heading">Users</h1>
+        <div className="items">
+          {Array(9).fill(0).map((_, i) => (
+            <UserSkeleton key={i} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Error state with retry
+  if (error) {
+    return (
+      <div className="user-gallery">
+        <h1 className="heading">Users</h1>
+        <div className="error-state">
+          <p>Failed to load users. Please try again later.</p>
+          <p className="error-message">{error.message}</p>
+          <button onClick={handleRetry}>Retry</button>
+        </div>
+      </div>
+    );
+  }
+
+  // No data state
+  if (!enrichedUsers || enrichedUsers.length === 0) {
+    return (
+      <div className="user-gallery">
+        <h1 className="heading">Users</h1>
+        <div className="empty-state">
+          <p>No users found.</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="user-gallery">
       <h1 className="heading">Users</h1>
       <div className="items">
-        {usersList.map((user, index) => (
+        {enrichedUsers.map((user, index) => (
           <div
             className="item user-card"
-            key={index}
+            key={user.id}
             onClick={() => handleModalOpen(user.id)}
           >
             <div className="body">
-              <Avatar
-                size={96}
-                name={user.name}
-                variant="marble"
-                colors={["#92A1C6", "#146A7C", "#F0AB3D", "#C271B4", "#C20D90"]}
-              />
+              {user.avatar ? (
+                <Image 
+                  src={user.avatar} 
+                  alt={user.name}
+                  className="user-avatar"
+                  width={96}
+                  height={96}
+                  unoptimized
+                />
+              ) : (
+                <Avatar
+                  size={96}
+                  name={user.name}
+                  variant="marble"
+                  colors={["#92A1C6", "#146A7C", "#F0AB3D", "#C271B4", "#C20D90"]}
+                />
+              )}
             </div>
             <div className="info">
               <div className="name">{user.name}</div>
